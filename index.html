@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Blues · Diario personal</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Blues · Diario personal</title>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#f5f8fc;--surface:#fff;--ink:#20334d;--muted:#61748c;--line:#dce5f0;--blue:#3468ad;--soft:#e8f0fb}
@@ -55,6 +55,33 @@ button:active{transform:scale(.97)}
 @keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 #view > .panel,#view > .hero,#view > .grid,#view > .empty{animation:appear .32s ease both}.mood .icon{width:16px;height:16px;margin-right:5px}.chip .icon{width:18px;height:18px;color:inherit}
+
+/* Keep intrinsic form sizes within the available viewport. */
+html,body{width:100%;min-width:0}
+main,#view,.panel,.form,.form>*,.form label,.media,.attachment{min-width:0}
+.form{grid-template-columns:minmax(0,1fr)}
+.form input,.form textarea{width:100%;max-width:100%;min-width:0}
+.media img,.media video{max-width:100%;object-fit:contain}
+.search{min-width:0;max-width:100%}
+@media(max-width:760px){
+  body{overflow-wrap:anywhere}
+  aside{padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));gap:10px}
+  aside .sub{margin-top:1px}
+  .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .nav button{min-width:0;justify-content:flex-start;font-size:14px;padding:10px;gap:7px}
+  main{width:100%;max-width:100%;padding:16px max(14px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+  .top{gap:8px}.topTools{gap:8px;margin-left:auto}
+  .panel{padding:18px;border-radius:14px}
+  .form{gap:15px}
+  .form input,.form textarea{font-size:16px}
+  .form input[type=date]{display:block;appearance:none;-webkit-appearance:none;text-align:left;min-height:46px}
+  input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
+  .moods{gap:6px}.chip{font-size:13px;padding:8px;gap:5px;max-width:100%}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+  .section .search{width:100%}
+  .form input[type=file]{font-size:13px;overflow:hidden}
+  .actions{gap:8px}
+}
 </style><link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">

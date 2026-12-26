@@ -55,7 +55,13 @@ button:active{transform:scale(.97)}
 @keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 #view > .panel,#view > .hero,#view > .grid,#view > .empty{animation:appear .32s ease both}.mood .icon{width:16px;height:16px;margin-right:5px}.chip .icon{width:18px;height:18px;color:inherit}
-</style></head><body>
+</style><link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<meta name="theme-color" content="#3468ad">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Blues">
+</head><body>
 <aside><div><div class="brand">Blues</div><div class="sub">Diario personal</div></div><nav class="nav"><button data-view="home" class="active">⌂ &nbsp; Mi diario</button><button data-view="all">▤ &nbsp; Todas las notas</button><button data-view="new">＋ &nbsp; Escribir</button><button data-view="backup">⇩ &nbsp; Mis datos</button></nav><div class="foot">Un espacio solo para ti.<br>Los datos se guardan en este navegador.</div></aside>
 <main><div class="top"><span class="pill" id="today"></span><button class="primary" id="newTop">＋ Nueva nota</button></div><div id="notice" class="notice" role="status"></div><div id="view"></div></main>
 <script>
@@ -108,4 +114,8 @@ scheme.addEventListener('change',e=>{if(!savedTheme)themeApply(e.matches?'dark':
 new MutationObserver(()=>{document.querySelectorAll('.chip').forEach(b=>{let i=moods.findIndex(m=>b.textContent===m);if(i>=0){let label=moods[i].replace(/^\S+\s/,'');b.innerHTML=icon(moodIcons[i])+label}})}).observe(view,{childList:true,subtree:true});
 
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.view));$('newTop').onclick=()=>go('new');$('today').textContent=new Date().toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});init();
+</script><script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
 </script></body></html>
